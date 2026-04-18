@@ -1,146 +1,146 @@
 # Release Document Proposal
-## Register System — Hệ Thống Đăng Ký Dự Án Cộng Đồng
+## Register System — Community Project Registration System
 
-| Trường | Giá trị |
+| Field | Value |
 |---|---|
-| **Phiên bản tài liệu** | 1.1.0 |
-| **Ngày cập nhật** | 2026-04-18 |
-| **Nhóm phát triển** | Nhóm CNPMNC — Học kỳ 252, ĐH Bách Khoa TP.HCM |
-| **Trạng thái** | DRAFT |
+| **Document Version** | 1.1.0 |
+| **Last Updated** | 2026-04-18 |
+| **Development Team** | CNPMNC Group — Semester 252, HCMUT |
+| **Status** | DRAFT |
 
 ---
 
-## Mục lục
+## Table of Contents
 
-1. [Thông tin phát hành](#1-thông-tin-phát-hành)
-2. [Mục tiêu dự án](#2-mục-tiêu-dự-án)
-3. [Phạm vi phát hành](#3-phạm-vi-phát-hành)
-4. [Tính năng đã hoàn thành](#4-tính-năng-đã-hoàn-thành)
-5. [Kiến trúc hệ thống](#5-kiến-trúc-hệ-thống)
-6. [Công nghệ sử dụng](#6-công-nghệ-sử-dụng)
-7. [Cơ sở dữ liệu](#7-cơ-sở-dữ-liệu)
-8. [API và tích hợp](#8-api-và-tích-hợp)
-9. [Luồng nghiệp vụ chính](#9-luồng-nghiệp-vụ-chính)
-10. [Kiểm thử](#10-kiểm-thử)
-11. [Hướng dẫn triển khai](#11-hướng-dẫn-triển-khai)
-12. [Cấu hình môi trường](#12-cấu-hình-môi-trường)
-13. [Rủi ro và hạn chế đã biết](#13-rủi-ro-và-hạn-chế-đã-biết)
-14. [Kế hoạch phát hành tiếp theo](#14-kế-hoạch-phát-hành-tiếp-theo)
-15. [Thành viên và phân công](#15-thành-viên-và-phân-công)
-16. [Phê duyệt](#16-phê-duyệt)
-17. [Lịch sử thay đổi](#17-lịch-sử-thay-đổi)
+1. [Release Information](#1-release-information)
+2. [Project Objectives](#2-project-objectives)
+3. [Release Scope](#3-release-scope)
+4. [Completed Features](#4-completed-features)
+5. [System Architecture](#5-system-architecture)
+6. [Technology Stack](#6-technology-stack)
+7. [Database](#7-database)
+8. [API & Integrations](#8-api--integrations)
+9. [Main Business Flows](#9-main-business-flows)
+10. [Testing](#10-testing)
+11. [Deployment Guide](#11-deployment-guide)
+12. [Environment Configuration](#12-environment-configuration)
+13. [Known Risks & Limitations](#13-known-risks--limitations)
+14. [Next Release Roadmap](#14-next-release-roadmap)
+15. [Team & Responsibilities](#15-team--responsibilities)
+16. [Approval](#16-approval)
+17. [Change History](#17-change-history)
 
 ---
 
-## 1. Thông tin phát hành
+## 1. Release Information
 
-| Trường | Giá trị |
+| Field | Value |
 |---|---|
-| **Tên sản phẩm** | Register System |
-| **Phiên bản** | v1.0.0 (Release Candidate) |
-| **Loại phát hành** | Major Release — Production Ready |
-| **Ngày dự kiến** | 2026-05-01 |
-| **Môi trường** | Production (Docker + PostgreSQL) |
-| **Repo Backend** | `register-system-be` (Go 1.24 + Gin) |
-| **Repo Frontend** | `register-system-fe` (React 18 + TypeScript + Vite) |
+| **Product Name** | Register System |
+| **Version** | v1.0.0 (Release Candidate) |
+| **Release Type** | Major Release — Production Ready |
+| **Target Date** | 2026-05-01 |
+| **Environment** | Production (Docker + PostgreSQL) |
+| **Backend Repo** | `register-system-be` (Go 1.24 + Gin) |
+| **Frontend Repo** | `register-system-fe` (React 18 + TypeScript + Vite) |
 | **API Docs** | `http://localhost:8080/swagger/index.html` |
 
 ---
 
-## 2. Mục tiêu dự án
+## 2. Project Objectives
 
-Register System được xây dựng nhằm **số hóa quy trình đăng ký tham gia dự án cộng đồng** giữa 3 bên: Nhà trường, Tổ chức cộng đồng, và Sinh viên.
+Register System is built to **digitize the community project registration process** between three parties: Schools, Community Organizations, and Students.
 
-### Mục tiêu cụ thể
+### Specific Goals
 
-- **a)** Cung cấp nền tảng để các tổ chức cộng đồng đăng tải dự án tuyển sinh viên.
-- **b)** Hỗ trợ nhà trường phê duyệt dự án và kiểm soát danh sách sinh viên tham gia.
-- **c)** Cho phép sinh viên tìm kiếm và đăng ký dự án phù hợp với đơn vị của mình.
-- **d)** Tự động hóa luồng phê duyệt đơn đăng ký 2 bước (School → Community).
-- **e)** Quản trị viên kiểm soát toàn bộ người dùng và danh mục đơn vị liên kết.
+- **a)** Provide a platform for community organizations to post projects and recruit students.
+- **b)** Allow schools to approve projects and manage the list of participating students.
+- **c)** Enable students to browse and apply for projects within their affiliated institution.
+- **d)** Automate the 2-step application approval flow (School → Community).
+- **e)** Allow administrators to manage all users and the affiliation directory.
 
 ---
 
-## 3. Phạm vi phát hành
+## 3. Release Scope
 
-### Trong phạm vi (In-scope)
+### In-Scope
 
-- [x] Hệ thống xác thực JWT (Đăng ký, Đăng nhập, Làm mới token)
-- [x] Quản lý người dùng theo 4 vai trò: `admin`, `school`, `community`, `student`
-- [x] CRUD Affiliation (đơn vị liên kết) bởi Admin
-- [x] Tạo và quản lý dự án bởi Community
-- [x] Nhà trường phê duyệt dự án
-- [x] Sinh viên đăng ký dự án trong khoảng thời gian cho phép
-- [x] Luồng phê duyệt đơn 2 bước: School → Community
-- [x] Gửi email thông báo tự động (SMTP)
-- [x] Upload ảnh đại diện và banner dự án
+- [x] JWT authentication system (Register, Login, Token Refresh)
+- [x] User management with 4 roles: `admin`, `school`, `community`, `student`
+- [x] Affiliation CRUD by Admin
+- [x] Project creation and management by Community
+- [x] School project approval
+- [x] Student project registration within the allowed time window
+- [x] 2-step application approval flow: School → Community
+- [x] Automated email notifications (SMTP)
+- [x] Avatar and project banner upload
 - [x] API documentation (Swagger)
-- [x] Giao diện người dùng theo từng vai trò (React SPA)
-- [x] Kiểm thử đơn vị và kiểm thử E2E
+- [x] Role-based user interfaces (React SPA)
+- [x] Unit and E2E testing
 - [x] CI/CD pipeline (GitHub Actions)
 
-### Ngoài phạm vi (Out-of-scope)
+### Out-of-Scope
 
-- [ ] Thanh toán / phí tham gia dự án
-- [ ] Chat / nhắn tin nội bộ
-- [ ] Dashboard thống kê nâng cao
-- [ ] Tích hợp SSO (Single Sign-On)
-- [ ] Ứng dụng di động (Mobile App)
-- [ ] Đa ngôn ngữ (i18n)
+- [ ] Payment / project participation fees
+- [ ] Internal chat / messaging
+- [ ] Advanced analytics dashboard
+- [ ] SSO (Single Sign-On) integration
+- [ ] Mobile application
+- [ ] Internationalization (i18n)
 
 ---
 
-## 4. Tính năng đã hoàn thành
+## 4. Completed Features
 
-### 4.1 Module Xác thực (Auth)
+### 4.1 Auth Module
 
-- Đăng ký tài khoản với đầy đủ thông tin (username, email, role, affiliation)
-- Đăng nhập, trả về Access Token (15m) + Refresh Token (168h)
-- Tự động làm mới Access Token qua Refresh Token (rotate)
-- Xem thông tin tài khoản hiện tại (`GET /auth/me`)
-- Cập nhật profile (họ tên, số điện thoại)
-- Upload ảnh đại diện
+- Account registration with full info (username, email, role, affiliation)
+- Login, returns Access Token (15m) + Refresh Token (168h)
+- Automatic Access Token refresh via Refresh Token (rotate)
+- View current account info (`GET /auth/me`)
+- Update profile (full name, phone number)
+- Upload avatar
 
-### 4.2 Module Admin
+### 4.2 Admin Module
 
-- Xem danh sách tài khoản chờ kích hoạt (`is_active = false`)
-- Xem danh sách tài khoản đã active
-- Duyệt / từ chối tài khoản + gửi email thông báo kết quả
-- Xem tất cả dự án trong hệ thống
-- Xem tất cả đơn đăng ký trong hệ thống
-- CRUD Affiliation (tạo mới, cập nhật, xóa)
+- View list of accounts pending activation (`is_active = false`)
+- View list of active accounts
+- Accept / reject accounts + send notification email
+- View all projects in the system
+- View all applications in the system
+- Affiliation CRUD (create, update, delete)
 
-### 4.3 Module School (Nhà trường)
+### 4.3 School Module
 
-- Xem danh sách dự án thuộc affiliation của mình
-- Xem dự án chờ phê duyệt (chưa có `date_approved`)
-- Phê duyệt dự án (ghi nhận `date_approved`)
-- Xem danh sách sinh viên đăng ký từng dự án
-- Duyệt / từ chối đơn đăng ký theo batch:
+- View all projects belonging to the school's affiliation
+- View projects pending approval (no `date_approved`)
+- Approve a project (set `date_approved`)
+- View list of students who applied for each project
+- Batch approve / reject applications:
   - `SCHOOL_PENDING` → `COMMUNITY_PENDING` | `SCHOOL_REJECT`
 
-### 4.4 Module Community (Tổ chức cộng đồng)
+### 4.4 Community Module
 
-- Tạo dự án mới gắn với một affiliation cụ thể
-- Cập nhật thông tin dự án
-- Upload banner cho dự án
-- Xem danh sách sinh viên đăng ký dự án của mình
-- Duyệt / từ chối đơn đăng ký theo batch:
+- Create a new project linked to a specific affiliation
+- Update project information
+- Upload project banner
+- View students who applied to own projects
+- Batch approve / reject applications:
   - `COMMUNITY_PENDING` → `APPROVED` | `COMMUNITY_REJECT`
 
-### 4.5 Module Student (Sinh viên)
+### 4.5 Student Module
 
-- Xem danh sách dự án đã được nhà trường phê duyệt thuộc affiliation
-- Đăng ký tham gia dự án (trong khoảng `form_start_day` ~ `form_end_day`)
-- Xem lịch sử đơn đăng ký của bản thân
+- View school-approved projects within the student's affiliation
+- Apply for a project (within `form_start_day` ~ `form_end_day`)
+- View own application history
 
-### 4.6 Module Affiliation
+### 4.6 Affiliation Module
 
-- API công khai: lấy danh sách tất cả affiliations (dùng cho dropdown đăng ký)
+- Public API: retrieve all affiliations (used for dropdown on registration page)
 
 ---
 
-## 5. Kiến trúc hệ thống
+## 5. System Architecture
 
 ```
 ┌─────────────────────┐
@@ -170,13 +170,13 @@ Client → Router → Middleware (CORS → JWT Auth → ActiveOnly → RequireRo
 
 ---
 
-## 6. Công nghệ sử dụng
+## 6. Technology Stack
 
 ### Backend
 
-| Thành phần | Công nghệ | Phiên bản |
+| Component | Technology | Version |
 |---|---|---|
-| Ngôn ngữ | Go | 1.24.0 |
+| Language | Go | 1.24.0 |
 | Web framework | Gin | v1 |
 | ORM | GORM | v2 |
 | DB driver | pgx (PostgreSQL) | — |
@@ -191,9 +191,9 @@ Client → Router → Middleware (CORS → JWT Auth → ActiveOnly → RequireRo
 
 ### Frontend
 
-| Thành phần | Công nghệ | Phiên bản |
+| Component | Technology | Version |
 |---|---|---|
-| Ngôn ngữ | TypeScript | — |
+| Language | TypeScript | — |
 | UI framework | React | 18 |
 | Build tool | Vite | — |
 | Routing | React Router | v6 |
@@ -206,76 +206,76 @@ Client → Router → Middleware (CORS → JWT Auth → ActiveOnly → RequireRo
 
 ---
 
-## 7. Cơ sở dữ liệu
+## 7. Database
 
 **DBMS:** PostgreSQL 16 (via Docker)
 
-### Bảng chính
+### Main Tables
 
-| Bảng | Mô tả |
+| Table | Description |
 |---|---|
-| `affiliations` | Đơn vị liên kết (trường, tổ chức) |
-| `users` | Người dùng (4 roles) |
-| `projects` | Dự án cộng đồng |
-| `student_projects` | Đơn đăng ký (bảng quan hệ N-N + trạng thái) |
+| `affiliations` | Affiliated institutions (schools, organizations) |
+| `users` | Users (4 roles) |
+| `projects` | Community projects |
+| `student_projects` | Applications (N-N join table with status) |
 
-### Quan hệ
+### Relationships
 
-| Foreign Key | Tham chiếu | Cardinality |
+| Foreign Key | References | Cardinality |
 |---|---|---|
 | `users.affiliation_id` | `affiliations.id` | N:1 |
 | `projects.affiliation_id` | `affiliations.id` | N:1 |
 | `projects.community_user_id` | `users.id` | N:1 |
 | `student_projects.user_id` | `users.id` | N:1 |
 | `student_projects.project_id` | `projects.id` | N:1 |
-| UNIQUE `(user_id, project_id)` | — | 1 lần đăng ký / dự án |
+| UNIQUE `(user_id, project_id)` | — | 1 application per project |
 
-> **Migration:** Tự động qua GORM `AutoMigrate` khi server khởi động.
+> **Migration:** Automatically handled by GORM `AutoMigrate` on server startup.
 
 ---
 
-## 8. API và tích hợp
+## 8. API & Integrations
 
-| Nhóm | Base Path | Xác thực |
+| Group | Base Path | Authentication |
 |---|---|---|
-| Public | `/auth`, `/affiliations`, `/health` | Không cần |
-| Auth | `/auth/me`, `/users/me` | JWT (bất kỳ role) |
+| Public | `/auth`, `/affiliations`, `/health` | None required |
+| Auth | `/auth/me`, `/users/me` | JWT (any role) |
 | Admin | `/admins/**` | JWT + `role=admin` |
 | School | `/schools/**` | JWT + `role=school` |
 | Community | `/communities/**`, `/projects/**` | JWT + `role=community` |
 | Student | `/students/**` | JWT + `role=student` |
 
-### Tích hợp ngoài
+### External Integrations
 
-| Tích hợp | Mục đích |
+| Integration | Purpose |
 |---|---|
-| SMTP Gmail | Gửi email thông báo duyệt tài khoản, duyệt đơn |
-| Local filesystem | Lưu trữ ảnh upload (`uploads/`) |
+| SMTP Gmail | Send email notifications for account/application approval |
+| Local filesystem | Store uploaded files (`uploads/`) |
 
 ---
 
-## 9. Luồng nghiệp vụ chính
+## 9. Main Business Flows
 
-### 9.1 Luồng đăng ký và kích hoạt tài khoản
+### 9.1 Account Registration & Activation Flow
 
 ```
-Người dùng → POST /auth/register
-    → is_active = false (chờ admin)
+User → POST /auth/register
+    → is_active = false (pending admin approval)
 Admin → POST /admins/users/{id}/accept
-    → is_active = true + Email thông báo
-Người dùng → POST /auth/login (đăng nhập được)
+    → is_active = true + notification email sent
+User → POST /auth/login (can now log in)
 ```
 
-### 9.2 Luồng tạo và phê duyệt dự án
+### 9.2 Project Creation & Approval Flow
 
 ```
-Community → POST /projects (tạo dự án)
-    → date_approved = null (chờ trường)
+Community → POST /projects (create project)
+    → date_approved = null (pending school approval)
 School → POST /schools/projects/{id}/approve
-    → date_approved = now() (dự án mở đơn)
+    → date_approved = now() (project opens for registration)
 ```
 
-### 9.3 Luồng đăng ký và phê duyệt đơn
+### 9.3 Application Submission & Approval Flow
 
 ```
 Student → POST /students/projects/{id}/apply
@@ -283,36 +283,36 @@ Student → POST /students/projects/{id}/apply
 
 School → POST /schools/applicants/action (action=approve)
     → status = COMMUNITY_PENDING
-         hoặc (action=reject) → status = SCHOOL_REJECT
+         or (action=reject) → status = SCHOOL_REJECT
 
 Community → POST /communities/applicants/action (action=approve)
     → status = APPROVED ✓
-         hoặc (action=reject) → status = COMMUNITY_REJECT
+         or (action=reject) → status = COMMUNITY_REJECT
 ```
 
 ---
 
-## 10. Kiểm thử
+## 10. Testing
 
-### Chiến lược kiểm thử
+### Testing Strategy
 
-| Loại | Mô tả | File |
+| Type | Description | File |
 |---|---|---|
-| Unit Tests | Kiểm thử business logic (mock repo) | `business/*_test.go` |
-| E2E Tests | Kiểm thử toàn luồng với DB thật | `tests/` |
-| Linting | golangci-lint | `.golangci.yml` |
+| Unit Tests | Test business logic with mocked repo | `business/*_test.go` |
+| E2E Tests | Full flow testing with real DB | `tests/` |
+| Linting | golangci-lint static analysis | `.golangci.yml` |
 
-### Lệnh chạy
+### Commands
 
 ```bash
-make test          # Toàn bộ tests
-make test-unit     # Chỉ unit tests
-make test-e2e      # Chỉ E2E (cần DB đang chạy)
-make lint          # Chạy golangci-lint
+make test          # Run all tests
+make test-unit     # Unit tests only
+make test-e2e      # E2E tests only (requires running DB)
+make lint          # Run golangci-lint
 make ci            # Full CI pipeline (build + vet + lint + test)
 ```
 
-Hoặc dùng script:
+Or using the dev script:
 ```bash
 ./dev.sh test
 ./dev.sh test:unit
@@ -321,42 +321,42 @@ Hoặc dùng script:
 ./dev.sh ci
 ```
 
-> **CI/CD:** GitHub Actions (`.github/workflows/`) — chạy tự động trên mỗi PR/push.
+> **CI/CD:** GitHub Actions (`.github/workflows/`) — runs automatically on every PR/push.
 
 ---
 
-## 11. Hướng dẫn triển khai
+## 11. Deployment Guide
 
 ### Development (Local)
 
 ```bash
-# Bước 1: Chuẩn bị môi trường
+# Step 1: Set up environment
 cd register-system-be
 cp .env.example .env
-# Chỉnh sửa .env nếu cần
+# Edit .env as needed
 
-# Bước 2: Khởi động Database
+# Step 2: Start the database
 docker compose up -d
-# PostgreSQL chạy tại localhost:5432
+# PostgreSQL running at localhost:5432
 
-# Bước 3: Seed dữ liệu mẫu (tuỳ chọn)
+# Step 3: Seed sample data (optional)
 ./dev.sh seed
 
-# Bước 4: Chạy Backend
+# Step 4: Run the backend
 go run ./cmd/server
-# Hoặc dev mode với hot reload:
+# Or dev mode with hot reload:
 ./dev.sh dev
-# Backend tại http://localhost:8080
+# Backend available at http://localhost:8080
 
-# Bước 5: Chạy Frontend
+# Step 5: Run the frontend
 cd ../register-system-fe
-# Đặt VITE_API_URL=http://localhost:8080 trong .env
+# Set VITE_API_URL=http://localhost:8080 in .env
 npm install
 npm run dev
-# Frontend tại http://localhost:5173
+# Frontend available at http://localhost:5173
 ```
 
-### Tài khoản mẫu (sau khi seed)
+### Sample Accounts (after seeding)
 
 | Username | Password | Role |
 |---|---|---|
@@ -367,7 +367,7 @@ npm run dev
 
 ---
 
-## 12. Cấu hình môi trường
+## 12. Environment Configuration
 
 ### Backend (`.env`)
 
@@ -380,7 +380,7 @@ DB_PASSWORD=postgres
 DB_NAME=register_system
 
 # JWT
-JWT_SECRET=change-me-in-production    # min 32 ký tự
+JWT_SECRET=change-me-in-production    # min 32 characters
 JWT_ACCESS_EXPIRY=15m
 JWT_REFRESH_EXPIRY=168h
 
@@ -405,73 +405,60 @@ SMTP_FROM=Register System <your-email@gmail.com>
 VITE_API_URL=http://localhost:8080
 ```
 
-### Lưu ý bảo mật
+### Security Notes
 
-> **KHÔNG** commit file `.env` lên Git  
-> `JWT_SECRET` phải đủ phức tạp trong production  
-> Dùng **Gmail App Password** (không dùng mật khẩu tài khoản thật)
+> **DO NOT** commit the `.env` file to Git
+> `JWT_SECRET` must be sufficiently complex in production
+> Use a **Gmail App Password** (do not use your actual account password)
 
 ---
 
-## 13. Rủi ro và hạn chế đã biết
+## 13. Known Risks & Limitations
 
-| # | Vấn đề | Mức độ | Hướng xử lý |
+| # | Issue | Severity | Mitigation |
 |---|---|---|---|
-| 1 | File upload lưu cục bộ, không cloud | Trung bình | Kế hoạch v1.1: AWS S3 / R2 |
-| 2 | Không có rate limiting trên API | Trung bình | Thêm middleware gin-limiter |
-| 3 | Refresh token không có blacklist | Thấp | Cân nhắc Redis |
-| 4 | SMTP thất bại không retry | Thấp | Goroutine log + retry |
-| 5 | Thiếu phân trang trên một số endpoint | Thấp | Kế hoạch v1.1 |
-| 6 | Frontend School/Student chưa hoàn thiện | Trung bình | WIP |
+| 1 | File uploads stored locally, not in cloud | Medium | Planned for v1.1: AWS S3 / R2 |
+| 2 | No rate limiting on API endpoints | Medium | Add gin-limiter middleware |
+| 3 | Refresh token has no blacklist | Low | Consider Redis |
+| 4 | SMTP failures have no retry mechanism | Low | Goroutine logging + retry |
+| 5 | Missing pagination on some list endpoints | Low | Planned for v1.1 |
+| 6 | School/Student frontend not fully complete | Medium | WIP |
 
 ---
 
-## 14. Kế hoạch phát hành tiếp theo
+## 14. Next Release Roadmap
 
 ### v1.1 Roadmap
 
-- [ ] Phân trang (pagination) cho tất cả API trả về danh sách
-- [ ] Cloud file storage (AWS S3 / Cloudflare R2) thay local upload
+- [ ] Pagination for all list API endpoints
+- [ ] Cloud file storage (AWS S3 / Cloudflare R2) to replace local upload
 - [ ] Rate limiting (gin-limiter)
 - [ ] Refresh token blacklist (Redis)
-- [ ] Dashboard thống kê cho Admin
-- [ ] Giao diện hoàn chỉnh cho role School và Student
-- [ ] Tìm kiếm và lọc dự án nâng cao
-- [ ] Thông báo realtime (WebSocket / SSE)
+- [ ] Admin analytics dashboard
+- [ ] Complete UI for School and Student roles
+- [ ] Advanced project search and filtering
+- [ ] Real-time notifications (WebSocket / SSE)
 - [ ] Containerize Frontend (Dockerfile production build)
-- [ ] Tích hợp Kubernetes / production deployment
+- [ ] Kubernetes / production deployment integration
 
 ---
 
-<!-- ## 15. Thành viên và phân công
+## 15. Approval
 
-| Thành viên | Phụ trách |
-|---|---|
-| (Đặng Nguyên Bảo) | Kiến trúc hệ thống, Backend core, JWT, Middleware, Business logic: Auth, Project, Application |
-| (Lê Trọng Tín) | Backend: Admin module, Email, Affiliation CRUD, CI/CD: GitHub Actions, Docker |
-| (Nguyễn Nhật Huy) | Backend: User module, Admin module |
-| (Nguyễn Quỳnh Như) | Backend: 
-| (Ôn Hà Ngọc Như) | Frontend: Login, Register, Admin pages, React Query integration, ProtectedRoute |
-| (Trần Khánh An) | Frontend: Community, Swagger docs, Testing, UI/UX, shadcn/ui components |
-| (Thân Thiên Kim) | Frontend: Community, Swagger docs, Testing, UI/UX, shadcn/ui components | -->
+This document must be reviewed and approved before the official release.
 
----
-
-## 16. Phê duyệt
-
-Tài liệu này cần được xem xét và phê duyệt trước khi phát hành chính thức.
-
-| Vai trò | Họ tên | Chữ ký / Ngày |
+| Role | Full Name | Signature / Date |
 |---|---|---|
-| Tác giả tài liệu | | |
-| Nhóm trưởng | | |
-| Giảng viên hướng dẫn | | |
+| Document Author | | |
+| Team Lead | | |
+| Supervising Lecturer | | |
 
 ---
 
-## 17. Lịch sử thay đổi
+## 16. Change History
 
-| Phiên bản | Ngày | Thay đổi | Tác giả |
+| Version | Date | Changes | Author |
 |---|---|---|---|
-| v1.0.0 | 2026-04-18 | Tạo mới tài liệu | Nhóm CNPMNC |
-| v1.1.0 | 2026-04-18 | Chuyển sang Markdown, cập nhật API routes từ swagger.yaml, thêm frontend routes mới (School, Student, Admin users), cập nhật Go version 1.24 | Nhóm CNPMNC |
+| v1.0.0 | 2026-04-18 | Initial document created | CNPMNC Group |
+| v1.1.0 | 2026-04-18 | Converted to Markdown, updated API routes from swagger.yaml, added new frontend routes (School, Student, Admin users), updated Go version to 1.24 | CNPMNC Group |
+| v1.2.0 | 2026-04-18 | Translated full document to English | CNPMNC Group |
