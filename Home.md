@@ -6,7 +6,7 @@
 | **Document Version** | 1.1.0 |
 | **Last Updated** | 2026-04-18 |
 | **Development Team** | CNPMNC Group — Semester 252, HCMUT |
-| **Status** | DRAFT |
+| **Status** | RELEASED |
 
 ---
 
