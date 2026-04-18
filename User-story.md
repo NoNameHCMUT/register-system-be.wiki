@@ -2,7 +2,7 @@
 
 ---
 
-## 1. AUTH — XÁC THỰC
+## 1. AUTH
 
 ### US-001
 - **Description:** As a new user, I want to register an account, so that I can access the system after approval.  
@@ -36,7 +36,7 @@
 
 ---
 
-## 2. ADMIN — QUẢN TRỊ VIÊN
+## 2. ADMIN
 
 ### US-007
 - **Description:** As an admin, I want to view pending user accounts, so that I can review them.  
@@ -85,7 +85,7 @@
 
 ---
 
-## 3. SCHOOL — NHÀ TRƯỜNG
+## 3. SCHOOL
 
 ### US-016
 - **Description:** As a school, I want to view all projects under my affiliation, so that I can track related activities.  
@@ -114,7 +114,7 @@
 
 ---
 
-## 4. COMMUNITY — TỔ CHỨC CỘNG ĐỒNG
+## 4. COMMUNITY
 
 ### US-021
 - **Description:** As a community, I want to create a project, so that I can recruit student volunteers.  
@@ -148,7 +148,7 @@
 
 ---
 
-## 5. STUDENT — SINH VIÊN
+## 5. STUDENT
 
 ### US-027
 - **Description:** As a student, I want to view approved projects, so that I can find suitable opportunities.  
@@ -167,7 +167,7 @@
 
 ---
 
-## 6. SYSTEM — HỆ THỐNG
+## 6. SYSTEM
 
 ### US-030
 - **Description:** As a user, I want to view all affiliations, so that I can choose the correct one during registration.  
